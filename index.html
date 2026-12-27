@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MarketTracker - Crypto Market Tracker</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
@@ -19,10 +20,10 @@
     }
     .ticker-track:hover { animation-play-state: paused; }
   </style>
-
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
 
+  <!-- Navbar -->
   <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-2">
       <div class="w-8 h-8 rounded bg-emerald-500 text-slate-950 flex items-center justify-center">
@@ -47,14 +48,14 @@
     </div>
   </header>
 
-  <!-- Ticke & Error -->
-
+  <!-- Ticker -->
   <div class="bg-slate-900/70 border-b border-slate-800 overflow-hidden py-1.5 text-xs font-mono">
     <div class="ticker-track gap-8 px-4">
       <span><i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i>Loading live ticker...</span>
     </div>
   </div>
 
+  <!-- Error Banner (hidden by default) -->
   <div class="hidden m-4 p-4 rounded-lg border border-red-500/40 bg-red-500/10 text-red-400 flex items-center justify-between gap-4">
     <p class="text-sm font-medium">
       <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Failed to load market data.
@@ -62,6 +63,25 @@
     <button type="button" class="px-3 py-1.5 rounded bg-red-500 text-white text-sm font-medium hover:bg-red-600 inline-flex items-center gap-1.5">
       <i class="fa-solid fa-rotate-right"></i> Retry
     </button>
+  </div>
 
-</body>
-</html>
+  <!-- Split-Pane Workspace -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 max-w-[1600px] w-full mx-auto">
+
+    <!-- Left Pane -->
+    <aside class="lg:col-span-4 bg-slate-900/40 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col">
+      <div class="p-3 border-b border-slate-800 space-y-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            placeholder="Search coin (e.g. Bitcoin, Solana)..."
+            class="w-full pl-9 pr-3 py-2 rounded bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>0 coins</span>
+          <select class="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-slate-100">
+            <option>Sort: Market Cap</option>
+            <option>Sort: Price (High to Low)</option>
+            <option>Sort:
